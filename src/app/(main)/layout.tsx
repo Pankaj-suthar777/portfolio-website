@@ -4,6 +4,7 @@ import "../globals.css";
 import MainLayout from "@/components/layout/MainLayout";
 import Providers from "../providers";
 import PortfolioViewTracker from "@/components/analytics/PortfolioViewTracker";
+import VideoServiceDeskScript from "@/components/analytics/VideoServiceDeskScript";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.className} bg-white dark:bg-black`}>
         <Providers>
+          <VideoServiceDeskScript />
           <PortfolioViewTracker />
           <MainLayout>{children}</MainLayout>
         </Providers>
