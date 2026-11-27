@@ -4,7 +4,6 @@ import "../globals.css";
 import MainLayout from "@/components/layout/MainLayout";
 import Providers from "../providers";
 import PortfolioViewTracker from "@/components/analytics/PortfolioViewTracker";
-import VideoServiceDeskScript from "@/components/analytics/VideoServiceDeskScript";
 
 const sans = localFont({ src: "../fonts/ibm-plex-sans.woff2", weight: "100 700", variable: "--font-sans" });
 const mono = localFont({
@@ -47,7 +46,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${sans.variable} ${mono.variable} ${display.variable}`}>
         <Providers>
-          <VideoServiceDeskScript />
           <PortfolioViewTracker />
           <MainLayout>{children}</MainLayout>
         </Providers>
