@@ -3,6 +3,13 @@ import { config } from "./index";
 
 const MONGODB_URI = config.mongoDB.uri;
 
+export const isMongoConfigured = Boolean(MONGODB_URI);
+export const mongoConfigurationMessage = "MongoDB is not configured. Set MONGODB_URI.";
+
+export function missingMongoResponse() {
+  return Response.json({ message: mongoConfigurationMessage }, { status: 503 });
+}
+
 type MongooseCache = {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
@@ -24,6 +31,10 @@ async function dbConnect() {
     return cached.conn;
   }
 
+  if (!MONGODB_URI) {
+    throw new Error(mongoConfigurationMessage);
+  }
+
   if (!cached.promise) {
     cached.promise = mongoose
       .connect(MONGODB_URI, {
@@ -31,6 +42,10 @@ async function dbConnect() {
       })
       .then((mongoose) => {
         return mongoose;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        throw error;
       });
   }
   cached.conn = await cached.promise;

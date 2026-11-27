@@ -1,4 +1,4 @@
-import connectDB from "@/config/db";
+import connectDB, { isMongoConfigured } from "@/config/db";
 import {
   getRequestIpAddress,
   getRequestUserAgent,
@@ -13,6 +13,8 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isMongoConfigured) return NextResponse.json({ tracked: false });
+
   try {
     const { id } = await params;
 

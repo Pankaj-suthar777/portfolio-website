@@ -1,48 +1,41 @@
-import BlogItem from "@/components/blog/BlogItem";
-import SiteViewCounter from "@/components/layout/SiteViewCounter";
-import PageContainer from "@/components/layout/PageContainer";
-import dbConnect from "@/config/db";
-import Blog, { BlogListItem } from "@/models/blog.model";
-import React from "react";
+import { isMongoConfigured } from "@/config/db";
+import MongoConfigurationNotice from "@/components/layout/MongoConfigurationNotice";
+import type { Metadata } from "next";
+import { WritingRow } from "@/components/blog/WritingRow";
+import { getWriting } from "@/lib/portfolio-content";
 
-export const revalidate = 300;
+export const metadata: Metadata = { title: "Writing · Pankaj Suthar" };
+export const dynamic = "force-dynamic";
 
-const BlogsPage = async () => {
-  let blogs: BlogListItem[] = [];
-  try {
-    await dbConnect();
-
-    blogs = await Blog.find({})
-      .select("_id title createdAt")
-      .sort({ createdAt: -1 })
-      .lean<BlogListItem[]>();
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
+export default async function WritingPage() {
+  const posts = await getWriting().catch((error) => {
+    console.error("Could not load the writing archive", error);
+    return null;
+  });
+  const archive = new Map<number, NonNullable<typeof posts>>();
+  for (const post of posts ?? []) {
+    const year = new Date(post.createdAt).getUTCFullYear();
+    const group = archive.get(year) ?? [];
+    group.push(post);
+    archive.set(year, group);
   }
 
   return (
-    <PageContainer>
-      <div className="mb-8">
-        <h1 className="text-2xl font-medium text-black dark:text-white">
-          Blogs
-        </h1>
-        <p className="mt-1 text-[11px] leading-none text-gray-500 dark:text-gray-400">
-          <SiteViewCounter unstyled />
-        </p>
+    <div className="site-page archive-page">
+      <div className="page-intro">
+        <h1 className="site-title">Writing</h1>
+        <p>Notes on AI, LLM inference, software engineering, and building things on the internet.</p>
       </div>
-      {blogs.length > 0 ? (
-        <div>
-          {blogs.map((blog) => (
-            <BlogItem key={String(blog._id)} post={blog} />
+      {!isMongoConfigured ? <MongoConfigurationNotice /> : archive.size ? (
+        <div className="archive-years">
+          {Array.from(archive, ([year, group]) => (
+            <section key={year} aria-labelledby={`year-${year}`}>
+              <h2 id={`year-${year}`}>{year}</h2>
+              <ul className="writing-list">{group.map((post) => <WritingRow key={String(post._id)} post={post} />)}</ul>
+            </section>
           ))}
         </div>
-      ) : (
-        <p className="text-sm text-gray-500 dark:text-gray-400 italic">
-          No posts yet — check back soon.
-        </p>
-      )}
-    </PageContainer>
+      ) : <p className="site-empty">{posts ? "No posts yet." : "The writing archive is temporarily unavailable."}</p>}
+    </div>
   );
-};
-
-export default BlogsPage;
+}

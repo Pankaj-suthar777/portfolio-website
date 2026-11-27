@@ -1,18 +1,11 @@
-interface Navigation {
-  href: string;
-  name: string;
-}
-const navigation: Navigation[] = [
-  {
-    name: "Home",
-    href: "/",
-  },
-  { name: "Projects", href: "/projects" },
-  { name: "Experience", href: "/experience" },
-  { name: "Blogs", href: "/blogs" },
-
-  { name: "Skills", href: "/skills" },
-  { name: "Contact", href: "/contact" },
+export const primaryNavigation = [
+  { label: "Home", href: "/" },
+  { label: "Writing", href: "/blogs" },
+  { label: "About", href: "/about" },
 ];
 
-export default navigation;
+export const secondaryNavigation = [
+  { label: "Now", href: "/now" },
+  { label: "Books", href: "/books" },
+  { label: "Contact", href: "/contact" },
+];

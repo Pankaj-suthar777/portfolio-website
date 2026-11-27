@@ -1,31 +1,21 @@
 import Link from "next/link";
-import React from "react";
+import { secondaryNavigation } from "@/constants/navigation";
+import { profile } from "@/constants/profile";
 
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/Pankaj-suthar777" },
-  { label: "Twitter", href: "https://x.com/Inyourdream0007" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/pankaj-suthar-550b0a2a6/" },
-];
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <div className="text-xs text-gray-500 dark:text-gray-500 lg:text-right text-center">
-      <div className="flex gap-3 flex-wrap lg:justify-end justify-center mb-1">
-        {socialLinks.map((s) => (
-          <Link
-            key={s.label}
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-black dark:hover:text-white transition-colors"
-          >
-            {s.label}
-          </Link>
-        ))}
+    <footer className="site-footer">
+      <div className="site-footer-links">
+        <nav aria-label="More pages">
+          {secondaryNavigation.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <nav aria-label="Social and email">
+          <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedin}>LinkedIn</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </nav>
       </div>
-      <p>© {new Date().getFullYear()} Pankaj Suthar</p>
-    </div>
+      <p>© {new Date().getUTCFullYear()} {profile.name}</p>
+    </footer>
   );
-};
-
-export default Footer;
+}

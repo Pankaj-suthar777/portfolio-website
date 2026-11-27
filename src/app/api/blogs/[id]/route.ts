@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import Blog from "@/models/blog.model";
-import connectDB from "@/config/db";
+import connectDB, { isMongoConfigured, missingMongoResponse } from "@/config/db";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isMongoConfigured) return missingMongoResponse();
+
   try {
     const { id } = await params;
     await connectDB();

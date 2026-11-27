@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import PrivateJournal from "@/models/privateJournal.model";
-import connectDB from "@/config/db";
+import connectDB, { isMongoConfigured, missingMongoResponse } from "@/config/db";
 
 export async function POST(request: NextRequest) {
-  await connectDB();
+  if (!isMongoConfigured) return missingMongoResponse();
   try {
+    await connectDB();
     const body = await request.json();
     const { title, text } = body;
 
@@ -32,8 +33,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
-  await connectDB();
+  if (!isMongoConfigured) return missingMongoResponse();
   try {
+    await connectDB();
     const journals = await PrivateJournal.find({}).sort({ createdAt: -1 });
     return NextResponse.json({ journals }, { status: 200 });
   } catch (error) {

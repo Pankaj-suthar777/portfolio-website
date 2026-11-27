@@ -1,57 +1,22 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
-import PageContainer from "@/components/layout/PageContainer";
-import PageTitle from "@/components/layout/PageTitle";
-import Link from "next/link";
-import React from "react";
+import { profile } from "@/constants/profile";
 
-const ContactPage = () => {
+export const metadata: Metadata = { title: "Contact · Pankaj Suthar" };
+
+export default function ContactPage() {
   return (
-    <PageContainer>
-      <PageTitle title="Contact" />
-      <div className="max-w-[480px]">
-        <p className="text-gray-600 dark:text-gray-400 mb-8 text-sm leading-relaxed">
-          Have a question, project idea, or just want to say hi? Fill out the
-          form below or reach me directly on{" "}
-          <Link
-            href="https://x.com/Inyourdream0007"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-black dark:hover:text-white transition-colors"
-          >
-            Twitter
-          </Link>
-          .
-        </p>
-        <ContactForm />
-        <div className="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800 flex gap-6 text-sm">
-          <Link
-            href="https://github.com/Pankaj-suthar777"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
-          >
-            GitHub
-          </Link>
-          <Link
-            href="https://x.com/Inyourdream0007"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
-          >
-            Twitter
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/pankaj-suthar-550b0a2a6/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
-          >
-            LinkedIn
-          </Link>
-        </div>
+    <div className="site-page narrow-page contact-page">
+      <div className="page-intro">
+        <h1 className="site-title">Contact</h1>
+        <p>Have a question about something I wrote? Working on something interesting? Drop me a note.</p>
       </div>
-    </PageContainer>
+      <ContactForm />
+      <dl className="contact-links">
+        <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href={profile.github}>Pankaj-suthar777 <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href={profile.linkedin}>Pankaj Suthar <span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </div>
   );
-};
-
-export default ContactPage;
+}

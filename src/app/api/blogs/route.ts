@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import Blog from "@/models/blog.model";
-import connectDB from "@/config/db";
+import connectDB, { isMongoConfigured, missingMongoResponse } from "@/config/db";
 import { blogSchema } from "@/schema/blog";
 import { revalidatePath } from "next/cache";
 
 export async function POST(request: NextRequest) {
-  await connectDB();
+  if (!isMongoConfigured) return missingMongoResponse();
   try {
+    await connectDB();
     const body = await request.json();
     const { title, text } = body;
 
@@ -39,6 +40,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
+  if (!isMongoConfigured) return missingMongoResponse();
   try {
     await connectDB();
 

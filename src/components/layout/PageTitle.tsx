@@ -1,11 +1,3 @@
-import React from "react";
-
-const PageTitle = ({ title }: { title: string }) => {
-  return (
-    <h1 className="text-2xl font-medium text-black dark:text-white mb-8">
-      {title}
-    </h1>
-  );
-};
-
-export default PageTitle;
+export default function PageTitle({ title }: { title: string }) {
+  return <h1 className="site-title mb-7">{title}</h1>;
+}

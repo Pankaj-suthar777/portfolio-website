@@ -1,12 +1,28 @@
+import { isMongoConfigured } from "@/config/db";
+import MongoConfigurationNotice from "@/components/layout/MongoConfigurationNotice";
 import PageContainer from "@/components/layout/PageContainer";
 import PageTitle from "@/components/layout/PageTitle";
-import React from "react";
+import { getPortfolioEntries } from "@/lib/portfolio-content";
 
-const Experience = () => {
+export const dynamic = "force-dynamic";
+
+const Experience = async () => {
+  const entries = await getPortfolioEntries(["work"]).catch((error) => {
+    console.error("Could not load work entries", error);
+    return [];
+  });
   return (
     <PageContainer>
       <PageTitle title="Work Experience" />
+      {!isMongoConfigured && <MongoConfigurationNotice />}
       <div className="space-y-8">
+        {entries.map((entry) => (
+          <section key={String(entry._id)} className="experience-entry">
+            <h2>{entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}</h2>
+            {entry.context && <p className="entry-context">{entry.context}</p>}
+            <p>{entry.description}</p>
+          </section>
+        ))}
         <div>
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
             <h3 className="text-base font-medium text-black dark:text-white">

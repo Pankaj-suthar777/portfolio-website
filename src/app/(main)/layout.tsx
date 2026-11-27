@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import MainLayout from "@/components/layout/MainLayout";
 import Providers from "../providers";
 import PortfolioViewTracker from "@/components/analytics/PortfolioViewTracker";
 import VideoServiceDeskScript from "@/components/analytics/VideoServiceDeskScript";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["100", "400", "500", "600"],
+const sans = localFont({ src: "../fonts/ibm-plex-sans.woff2", weight: "100 700", variable: "--font-sans" });
+const mono = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-400.woff2", weight: "400" },
+    { path: "../fonts/ibm-plex-mono-500.woff2", weight: "500" },
+    { path: "../fonts/ibm-plex-mono-600.woff2", weight: "600" },
+  ],
+  variable: "--font-mono",
 });
+const display = localFont({ src: "../fonts/space-grotesk.woff2", weight: "300 700", variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "Pankaj Suthar",
@@ -38,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${poppins.className} bg-white dark:bg-black`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable} ${display.variable}`}>
         <Providers>
           <VideoServiceDeskScript />
           <PortfolioViewTracker />

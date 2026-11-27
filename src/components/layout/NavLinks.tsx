@@ -1,38 +1,26 @@
 "use client";
-import navigation from "@/constants/navigation";
+
+import { primaryNavigation } from "@/constants/navigation";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NavLinks = ({
-  dir,
-  onLinkClick,
-}: {
-  dir?: "rtl" | "ltr";
-  onLinkClick?: () => void;
-}) => {
+export default function NavLinks() {
   const pathname = usePathname();
+
   return (
-    <ul dir={dir} className="flex flex-col gap-3">
-      {navigation.map((item, i) => {
-        const isActive = pathname === item.href;
+    <nav className="site-nav" aria-label="Primary">
+      {primaryNavigation.map(({ label, href }) => {
+        const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
         return (
-          <li key={i}>
-            <Link
-              href={item.href}
-              onClick={onLinkClick}
-              className={`text-sm transition-colors ${
-                isActive
-                  ? "text-black dark:text-white font-medium"
-                  : "text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white"
-              }`}
-            >
-              {item.name}
-            </Link>
-          </li>
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? (pathname === href ? "page" : "location") : undefined}
+          >
+            {label}
+          </Link>
         );
       })}
-    </ul>
+    </nav>
   );
-};
-
-export default NavLinks;
+}

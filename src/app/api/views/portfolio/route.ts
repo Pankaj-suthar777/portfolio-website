@@ -1,4 +1,4 @@
-import connectDB from "@/config/db";
+import connectDB, { isMongoConfigured, missingMongoResponse } from "@/config/db";
 import {
   getRequestIpAddress,
   getRequestUserAgent,
@@ -13,6 +13,7 @@ interface PortfolioViewPayload {
 }
 
 export async function GET() {
+  if (!isMongoConfigured) return missingMongoResponse();
   try {
     await connectDB();
     const [portfolioViews, blogViews] = await Promise.all([
@@ -38,6 +39,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isMongoConfigured) return NextResponse.json({ tracked: false });
   try {
     const payload = (await request.json().catch(() => ({}))) as
       | PortfolioViewPayload
